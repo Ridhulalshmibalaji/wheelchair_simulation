@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheelchair Vision Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Wheelchair Vision Simulator</h1>
+      <p class="subtitle">Laptop-only test — webcam + motion detection, no hardware</p>
+    </header>
+
+    <main>
+      <section class="viewport">
+        <div class="video-wrap">
+          <video id="video" playsinline muted autoplay></video>
+          <canvas id="overlay"></canvas>
+          <canvas id="motion" class="motion-debug" hidden></canvas>
+        </div>
+        <div id="status" class="status">Click “Start camera” to begin</div>
+      </section>
+
+      <aside class="panel">
+        <div class="command-card">
+          <span class="label">Current command</span>
+          <p id="command" class="command">—</p>
+        </div>
+
+        <div class="zone-legend">
+          <div><span class="dot left"></span> Left zone → STEER RIGHT</div>
+          <div><span class="dot center"></span> Center zone → TURNING RIGHT</div>
+          <div><span class="dot right"></span> Right zone → STEER LEFT</div>
+          <div><span class="dot clear"></span> No obstacle → MOVING FORWARD</div>
+        </div>
+
+        <div class="controls">
+          <button id="btnStart" type="button" class="primary">Start camera</button>
+          <button id="btnCalibrate" type="button" disabled>Calibrate background</button>
+          <label class="toggle">
+            <input id="showMotion" type="checkbox" />
+            Show motion mask
+          </label>
+        </div>
+
+        <div class="sliders">
+          <label>
+            Sensitivity
+            <input id="sensitivity" type="range" min="8" max="80" value="28" />
+          </label>
+          <label>
+            Min obstacle size (% of zone)
+            <input id="minArea" type="range" min="1" max="25" value="4" />
+          </label>
+        </div>
+
+        <p class="hint">
+          Stand in front of the camera or wave an object in each zone to test commands.
+          Press <kbd>Q</kbd> or use the button below to stop.
+        </p>
+        <button id="btnStop" type="button" class="ghost" disabled>Stop</button>
+      </aside>
+    </main>
+  </div>
+
+  <script src="detector.js"></script>
+</body>
+</html>
